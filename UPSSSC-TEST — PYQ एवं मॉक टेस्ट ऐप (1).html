@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPSSSC-TEST — PYQ एवं मॉक टेस्ट ऐप</title>
+<meta name="theme-color" content="#1d4ed8">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-2: #f8fafc;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --primary-dark: #1e40af;
+    --primary-soft: #eff6ff;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #b91c1c;
+    --danger-bg: #fee2e2;
+    --purple: #6d28d9;
+    --purple-bg: #ede9fe;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 12px rgba(15, 23, 42, 0.04);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    font-size: 0.95rem;
+  }
+
+  /* Header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+  }
+  .topbar-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--primary-dark);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+  }
+  .brand-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #1d4ed8, #2563eb);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1rem;
+  }
+  .brand small {
+    font-weight: 600;
+    font-size: 0.72rem;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    overflow-x: auto;
+    max-width: 100%;
+    padding-bottom: 2px;
+  }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 0.48rem 0.85rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+  .nav-btn.active { background: var(--primary-soft); color: var(--primary); }
+  .pill-count {
+    background: #e2e8f0;
+    color: var(--text);
+    font-size: 0.72rem;
+    padding: 1px 6px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+  .nav-btn.active .pill-count { background: var(--primary); color: #fff; }
+
+  .lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--surface-2);
+  }
+  .lang-btn {
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .lang-btn.active { background: var(--primary); color: #fff; }
+
+  /* Layout Container */
+  .container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .hidden { display: none !important; }
+
+  /* Cards & Grid */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.15rem;
+  }
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .stat-card .label { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .stat-card .val { font-size: 1.45rem; font-weight: 800; color: var(--text); }
+
+  /* Hero Banner */
+  .hero {
+    background: linear-gradient(125deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+    color: #fff;
+    border-radius: 14px;
+    padding: 1.35rem 1.4rem;
+    margin-bottom: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .hero h1 { margin: 0 0 0.25rem; font-size: 1.35rem; font-weight: 800; }
+  .hero p { margin: 0; font-size: 0.92rem; color: #dbeafe; max-width: 650px; }
+
+  /* Filters Bar */
+  .filters-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .filter-pills { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+  .filter-pill {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0.4rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .filter-pill.active {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+  }
+  .search-input {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.48rem 0.85rem;
+    border-radius: 9px;
+    min-width: 230px;
+    flex: 0 1 280px;
+    outline: none;
+  }
+  .search-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29,78,216,0.12); }
+
+  /* Test Cards Grid */
+  .tests-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .test-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 0.85rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .test-card:hover { transform: translateY(-2px); border-color: #93c5fd; }
+  .badge-row { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; }
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.01em;
+  }
+  .badge-pyq { background: #fef3c7; color: #92400e; }
+  .badge-mock { background: #dbeafe; color: #1e40af; }
+  .badge-custom { background: #dcfce7; color: #166534; }
+  .badge-neutral { background: #f1f5f9; color: #334155; }
+  .test-card h3 { margin: 0.35rem 0 0.25rem; font-size: 1.05rem; font-weight: 700; }
+  .test-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .test-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.55rem;
+  }
+
+  /* Buttons */
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+  .btn-success { background: var(--success); color: #fff; }
+  .btn-success:hover:not(:disabled) { background: #166534; }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-danger:hover:not(:disabled) { background: #991b1b; }
+  .btn-purple { background: var(--purple); color: #fff; }
+  .btn-purple:hover:not(:disabled) { background: #5b21b6; }
+  .btn-outline {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text);
+  }
+  .btn-outline:hover:not(:disabled) { background: var(--surface-2); border-color: #cbd5e1; }
+  .btn-soft {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: #bfdbfe;
+  }
+  .btn-soft:hover:not(:disabled) { background: #dbeafe; }
+  .btn-sm { padding: 0.36rem 0.65rem; font-size: 0.8rem; }
+
+  /* CBT Test Workspace */
+  .cbt-header {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.85rem;
+    box-shadow: var(--shadow);
+  }
+  .cbt-title-group h2 { margin: 0; font-size: 1.05rem; }
+  .cbt-title-group .sub { font-size: 0.8rem; color: var(--muted); }
+  .timer-box {
+    font-variant-numeric: tabular-nums;
+    background: #0f172a;
+    color: #fff;
+    padding: 0.38rem 0.8rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  .timer-box.urgent { background: var(--danger); }
+
+  .cbt-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 295px;
+    gap: 1rem;
+    align-items: start;
+  }
+  .question-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .q-topbar {
+    padding: 0.7rem 1rem;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .q-body { padding: 1.2rem; }
+  .q-text {
+    font-size: 1.06rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+  .options-list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .option-item {
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 0.78rem 0.95rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.12s, background 0.12s;
+    width: 100%;
+    color: var(--text);
+  }
+  .option-item:hover:not(:disabled) { border-color: #93c5fd; background: #f8fbff; }
+  .option-key {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f1f5f9;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.84rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .option-item.selected {
+    border-color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .option-item.selected .option-key { background: var(--primary); color: #fff; }
+  .option-item.correct {
+    border-color: var(--success);
+    background: var(--success-bg);
+  }
+  .option-item.correct .option-key { background: var(--success); color: #fff; }
+  .option-item.wrong {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .option-item.wrong .option-key { background: var(--danger); color: #fff; }
+
+  .exp-box {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 10px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+  .exp-box.wrong-exp { background: #fef2f2; border-color: #fecaca; }
+  .exp-box strong.exp-title { display: block; margin-bottom: 0.25rem; }
+
+  .q-footer {
+    padding: 0.8rem 1rem;
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .q-footer-group { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+
+  /* Palette Sidebar */
+  .palette-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 72px;
+  }
+  .palette-panel h3 { margin: 0 0 0.65rem; font-size: 0.95rem; }
+  .palette-legend {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-bottom: 0.85rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+  .dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    display: inline-block;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+    flex-shrink: 0;
+  }
+  .dot.ans { background: var(--success); border-color: var(--success); }
+  .dot.notans { background: #ef4444; border-color: #ef4444; }
+  .dot.rev { background: var(--purple); border-color: var(--purple); }
+  .dot.ansrev { background: var(--purple); border-color: var(--purple); position: relative; }
+  .dot.ansrev::after {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #4ade80;
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+  }
+
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.42rem;
+    margin-bottom: 1rem;
+  }
+  .pal-btn {
+    aspect-ratio: 1;
+    border-radius: 7px;
+    border: 1px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    position: relative;
+  }
+  .pal-btn.current { outline: 2.5px solid #0f172a; outline-offset: 1px; }
+  .pal-btn.ans { background: var(--success); color: #fff; border-color: var(--success); }
+  .pal-btn.notans { background: #ef4444; color: #fff; border-color: #ef4444; }
+  .pal-btn.rev { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .pal-btn.ansrev { background: var(--purple); color: #fff; border-color: var(--purple); }
+  .pal-btn.ansrev::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #4ade80;
+    border: 1px solid #fff;
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+  }
+
+  .bookmark-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 0.3rem 0.65rem;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .bookmark-btn.saved { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+
+  /* Progress bar */
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.25s; }
+
+  /* Result Summary */
+  .result-hero {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1.1rem;
+  }
+  .score-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem;
+    text-align: center;
+  }
+  .score-box .big { font-size: 1.55rem; font-weight: 800; }
+  .score-box .lbl { font-size: 0.8rem; color: var(--muted); }
+
+  /* Forms (Admin) */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .form-group { display: flex; flex-direction: column; gap: 0.3rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label { font-size: 0.83rem; font-weight: 700; color: var(--muted); }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.52rem 0.75rem;
+    background: var(--surface);
+    outline: none;
+    width: 100%;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(29,78,216,0.12);
+  }
+  .subtabs {
+    display: flex;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+    overflow-x: auto;
+  }
+  .subtab-btn {
+    border: none;
+    background: transparent;
+    padding: 0.55rem 0.95rem;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+  }
+  .subtab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+  }
+  th { background: var(--surface-2); color: var(--muted); font-weight: 700; }
+
+  /* Notice / Callout */
+  .notice {
+    padding: 0.75rem 0.95rem;
+    border-radius: 10px;
+    background: var(--primary-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    font-size: 0.86rem;
+    margin-bottom: 1rem;
+  }
+
+  /* Modal & Toast */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    z-index: 60;
+  }
+  .modal-card {
+    background: var(--surface);
+    border-radius: 14px;
+    max-width: 440px;
+    width: 100%;
+    padding: 1.25rem;
+    box-shadow: 0 20px 50px rgba(15,23,42,0.22);
+  }
+  .modal-card h3 { margin: 0 0 0.5rem; font-size: 1.1rem; }
+  .modal-actions { display: flex; justify-content: flex-end; gap: 0.55rem; margin-top: 1.1rem; }
+
+  .toast {
+    position: fixed;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #0f172a;
+    color: #fff;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.86rem;
+    font-weight: 600;
+    z-index: 70;
+    box-shadow: 0 10px 25px rgba(15,23,42,0.25);
+    max-width: 92vw;
+    text-align: center;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 2.2rem 1rem;
+    color: var(--muted);
+  }
+
+  .code-sample {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 0.8rem;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.78rem;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 0.5rem 0 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .cbt-layout { grid-template-columns: 1fr; }
+    .palette-panel { position: static; }
+    .stats-grid, .result-hero { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .test-actions { grid-template-columns: 1fr; }
+    .search-input { width: 100%; flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <button type="button" class="brand" id="brandHomeBtn">
+      <span class="brand-badge">U</span>
+      <span>UPSSSC-TEST <small>PWA</small></span>
+    </button>
+
+    <nav class="nav-tabs" aria-label="मुख्य नेविगेशन">
+      <button type="button" class="nav-btn active" data-nav="home">होम / टेस्ट</button>
+      <button type="button" class="nav-btn" data-nav="bookmarks">बुकमार्क <span class="pill-count" id="bookmarkCountBadge">0</span></button>
+      <button type="button" class="nav-btn" data-nav="history">इतिहास <span class="pill-count" id="historyCountBadge">0</span></button>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="भाषा बदलें">
+      <button type="button" class="lang-btn active" data-lang="hi">हिन्दी</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HOME VIEW -->
+  <section id="view-home">
+    <div class="hero">
+      <div>
+        <h1>PYQ प्रैक्टिस और लाइव मॉक-टेस्ट प्लेटफॉर्म</h1>
+        <p>यह आपका <strong>UPSSSC-TEST</strong> ऑनलाइन प्रैक्टिस प्लेटफॉर्म है। यहाँ आप <strong>Previous Year Practice Mode</strong> (तुरंत सही/गलत व व्याख्या) और <strong>टाइमर वाला Mock Test Mode</strong> (नेगेटिव मार्किंग व विस्तृत परिणाम सहित) हल कर सकते हैं।</p>
+      </div>
+    </div>
+
+    <div id="resumeBanner" class="notice hidden" style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;">
+      <span id="resumeBannerText"></span>
+      <div style="display:flex;gap:0.45rem;">
+        <button type="button" class="btn btn-primary btn-sm" id="resumeBtn">जारी रखें</button>
+        <button type="button" class="btn btn-outline btn-sm" id="discardResumeBtn">हटाएं</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card"><span class="label">कुल टेस्ट सेट</span><span class="val" id="statTests">0</span></div>
+      <div class="stat-card"><span class="label">कुल प्रश्न</span><span class="val" id="statQuestions">0</span></div>
+      <div class="stat-card"><span class="label">पूरे किए गए प्रयास</span><span class="val" id="statAttempts">0</span></div>
+      <div class="stat-card"><span class="label">सेव बुकमार्क</span><span class="val" id="statBookmarks">0</span></div>
+    </div>
+
+    <div class="filters-bar">
+      <div class="filter-pills">
+        <button type="button" class="filter-pill active" data-filter="all">सभी सेट</button>
+        <button type="button" class="filter-pill" data-filter="pyq">PYQ (पिछले वर्ष)</button>
+        <button type="button" class="filter-pill" data-filter="mock">Mock Test</button>
+      </div>
+      <input type="search" id="searchInput" class="search-input" placeholder="टेस्ट या विषय खोजें...">
+    </div>
+
+    <div class="tests-grid" id="testsGrid"></div>
+  </section>
+
+  <!-- CBT TEST / PRACTICE VIEW -->
+  <section id="view-test" class="hidden">
+    <div class="cbt-header">
+      <div class="cbt-title-group">
+        <h2 id="cbtTitle">टेस्ट शीर्षक</h2>
+        <div class="sub" id="cbtSubtitle"></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+        <span class="badge" id="cbtModeBadge">Mock Test</span>
+        <div class="timer-box" id="timerBox">⏱ <span id="timerText">00:00</span></div>
+        <button type="button" class="btn btn-outline btn-sm" id="exitTestBtn">बाहर निकलें</button>
+        <button type="button" class="btn btn-success btn-sm" id="headerSubmitBtn">सबमिट करें</button>
+      </div>
+    </div>
+
+    <div class="cbt-layout">
+      <div class="question-panel">
+        <div class="q-topbar">
+          <div style="display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap;">
+            <strong id="qNumLabel">प्रश्न 1 / 5</strong>
+            <span class="badge badge-neutral" id="qTopicBadge">सामान्य ज्ञान</span>
+            <span class="badge badge-neutral" id="qMarksBadge">+1 / -0.25</span>
+          </div>
+          <button type="button" class="bookmark-btn" id="qBookmarkBtn">☆ बुकमार्क</button>
+        </div>
+
+        <div class="q-body">
+          <p class="q-text" id="qText"></p>
+          <div class="options-list" id="optionsList"></div>
+          <div id="practiceExplanation" class="exp-box hidden"></div>
+        </div>
+
+        <div class="q-footer">
+          <div class="q-footer-group">
+            <button type="button" class="btn btn-outline btn-sm" id="prevBtn">← पिछला</button>
+            <button type="button" class="btn btn-outline btn-sm" id="clearBtn">विकल्प हटाएं</button>
+            <button type="button" class="btn btn-purple btn-sm" id="markReviewBtn">रिव्यू के लिए मार्क करें</button>
+          </div>
+          <div class="q-footer-group">
+            <button type="button" class="btn btn-primary btn-sm" id="nextBtn">सेव और अगला →</button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="palette-panel">
+        <h3>प्रश्न पैलेट</h3>
+        <div class="palette-legend">
+          <div class="legend-item"><span class="dot ans"></span> उत्तर दिया (<span id="legAns">0</span>)</div>
+          <div class="legend-item"><span class="dot notans"></span> छोड़ा (<span id="legNotAns">0</span>)</div>
+          <div class="legend-item"><span class="dot rev"></span> रिव्यू (<span id="legRev">0</span>)</div>
+          <div class="legend-item"><span class="dot"></span> नहीं देखा (<span id="legNotVis">0</span>)</div>
+        </div>
+        <div class="palette-grid" id="paletteGrid"></div>
+        <button type="button" class="btn btn-success" style="width:100%;" id="sideSubmitBtn">टेस्ट सबमिट करें</button>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULT VIEW -->
+  <section id="view-result" class="hidden">
+    <div class="card" style="margin-bottom:1rem;">
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:0.75rem;flex-wrap:wrap;margin-bottom:1rem;">
+        <div>
+          <span class="badge badge-mock" id="resModeBadge">रिज़ल्ट कार्ड</span>
+          <h2 style="margin:0.35rem 0 0.15rem;" id="resTitle">टेस्ट परिणाम</h2>
+          <div style="font-size:0.85rem;color:var(--muted);" id="resMeta"></div>
+        </div>
+        <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+          <button type="button" class="btn btn-outline btn-sm" id="copyResultBtn">परिणाम कॉपी करें</button>
+          <button type="button" class="btn btn-soft btn-sm" id="retryMockBtn">दोबारा प्रयास करें</button>
+          <button type="button" class="btn btn-primary btn-sm" id="resHomeBtn">होम पर जाएं</button>
+        </div>
+      </div>
+
+      <div class="result-hero">
+        <div class="score-box"><div class="big" style="color:var(--primary);" id="resScore">0 / 0</div><div class="lbl">कुल अंक (नेगेटिव मार्किंग सहित)</div></div>
+        <div class="score-box"><div class="big" style="color:var(--success);" id="resAccuracy">0%</div><div class="lbl">एक्यूरेसी</div></div>
+        <div class="score-box"><div class="big" id="resCounts">0 / 0 / 0</div><div class="lbl">सही / गलत / छोड़े</div></div>
+        <div class="score-box"><div class="big" id="resTime">00:00</div><div class="lbl">लिया गया समय</div></div>
+      </div>
+
+      <div style="display:grid;gap:0.6rem;margin-bottom:1rem;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.2rem;"><span>सही उत्तर</span><span id="barCorrectLbl">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barCorrect" style="background:var(--success);width:0%;"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:0.2rem;"><span>गलत उत्तर</span><span id="barWrongLbl">0%</span></div>
+          <div class="bar-track"><div class="bar-fill" id="barWrong" style="background:var(--danger);width:0%;"></div></div>
+        </div>
+      </div>
+
+      <h3 style="margin:1rem 0 0.5rem;font-size:0.98rem;">टॉपिक-वार प्रदर्शन</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>विषय / टॉपिक</th><th>सही</th><th>गलत</th><th>छोड़े</th><th>एक्यूरेसी</th></tr></thead>
+          <tbody id="topicBreakdownBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.6rem;flex-wrap:wrap;margin-bottom:0.85rem;">
+        <h3 style="margin:0;">विस्तृत समाधान समीक्षा</h3>
+        <div class="filter-pills" id="reviewFilterPills">
+          <button type="button" class="filter-pill active" data-rfilter="all">सभी</button>
+          <button type="button" class="filter-pill" data-rfilter="correct">सही</button>
+          <button type="button" class="filter-pill" data-rfilter="wrong">गलत</button>
+          <button type="button" class="filter-pill" data-rfilter="skipped">छोड़े गए</button>
+        </div>
+      </div>
+      <div id="reviewList" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+    </div>
+  </section>
+
+  <!-- BOOKMARKS VIEW -->
+  <section id="view-bookmarks" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+        <h2 style="margin:0;font-size:1.2rem;">सेव किए गए बुकमार्क प्रश्न</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="clearBookmarksBtn">सभी बुकमार्क हटाएं</button>
+      </div>
+      <div id="bookmarksList" style="display:flex;flex-direction:column;gap:0.85rem;"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY VIEW -->
+  <section id="view-history" class="hidden">
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.9rem;">
+        <h2 style="margin:0;font-size:1.2rem;">मेरे प्रयासों का इतिहास (Attempts)</h2>
+        <button type="button" class="btn btn-outline btn-sm" id="clearHistoryBtn">इतिहास साफ करें</button>
+      </div>
+      <div class="table-wrap" id="historyWrap"></div>
+    </div>
+  </section>
+</main>
+
+<!-- In-page Modal -->
+<div id="modalBackdrop" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <h3 id="modalTitle">पुष्टि करें</h3>
+    <p id="modalBody" style="margin:0;color:var(--muted);font-size:0.92rem;line-height:1.55;"></p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="modalCancelBtn">रद्द करें</button>
+      <button type="button" class="btn btn-primary btn-sm" id="modalConfirmBtn">हाँ, आगे बढ़ें</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast hidden"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "testhub_demo_v1_state";
+  const DEFAULT_TESTS = [
+    {
+      id: "pyq_polity_history_demo",
+      title_hi: "संविधान एवं इतिहास — PYQ अभ्यास सेट",
+      title_en: "Polity & History — PYQ Practice Set",
+      type: "pyq",
+      subject: "सामान्य अध्ययन (GS)",
+      year: "PYQ डेमो",
+      durationMin: 8,
+      posMarks: 1,
+      negMarks: 0.25,
+      isCustom: false,
+      questions: [
+        {
+          id: "q_ph_1",
+          topic: "भारतीय संविधान",
+          q_hi: "भारतीय संविधान में 'मौलिक अधिकार' किस भाग में वर्णित हैं?",
+          q_en: "In which part of the Indian Constitution are the Fundamental Rights described?",
+          options_hi: ["भाग II", "भाग III", "भाग IV", "भाग IV-A"],
+          options_en: ["Part II", "Part III", "Part IV", "Part IV-A"],
+          answer: 1,
+          exp_hi: "मौलिक अधिकार भारतीय संविधान के भाग III (अनुच्छेद 12 से 35) में दिए गए हैं। भाग II नागरिकता और भाग IV राज्य के नीति निदेशक तत्वों से संबंधित है।",
+          exp_en: "Fundamental Rights are enshrined in Part III (Articles 12 to 35) of the Indian Constitution. Part II covers Citizenship and Part IV covers DPSP."
+        },
+        {
+          id: "q_ph_2",
+          topic: "भारतीय संविधान",
+          q_hi: "भारत के संविधान को संविधान सभा द्वारा कब अंगीकृत किया गया था?",
+          q_en: "When was the Constitution of India adopted by the Constituent Assembly?",
+          options_hi: ["15 अगस्त 1947", "26 जनवरी 1950", "26 नवंबर 1949", "9 दिसंबर 1946"],
+          options_en: ["15 August 1947", "26 January 1950", "26 November 1949", "9 December 1946"],
+          answer: 2,
+          exp_hi: "संविधान सभा ने 26 नवंबर 1949 को संविधान को अंगीकृत और अधिनियमित किया था, जबकि यह 26 जनवरी 1950 को पूर्ण रूप से लागू हुआ।",
+          exp_en: "The Constituent Assembly adopted the Constitution on 26 November 1949, while it came into full force on 26 January 1950."
+        },
+        {
+          id: "q_ph_3",
+          topic: "आधुनिक इतिहास",
+          q_hi: "1905 में बंगाल विभाजन की घोषणा किस वायसराय ने की थी?",
+          q_en: "Which Viceroy announced the Partition of Bengal in 1905?",
+          options_hi: ["लॉर्ड डलहौज़ी", "लॉर्ड कर्ज़न", "लॉर्ड मिंटो", "लॉर्ड कैनिंग"],
+          options_en: ["Lord Dalhousie", "Lord Curzon", "Lord Minto", "Lord Canning"],
+          answer: 1,
+          exp_hi: "लॉर्ड कर्ज़न ने 1905 में प्रशासनिक सुविधा का हवाला देकर बंगाल विभाजन किया, जिसके विरोध में स्वदेशी आंदोलन शुरू हुआ।",
+          exp_en: "Lord Curzon announced the Partition of Bengal in 1905 citing administrative convenience, which sparked the Swadeshi Movement."
+        },
+        {
+          id: "q_ph_4",
+          topic: "प्राचीन इतिहास",
+          q_hi: "हड़प्पा सभ्यता का प्रसिद्ध बंदरगाह नगर 'लोथल' किस राज्य में स्थित है?",
+          q_en: "In which Indian state is the famous Harappan port town 'Lothal' located?",
+          options_hi: ["राजस्थान", "हरियाणा", "गुजरात", "पंजाब"],
+          options_en: ["Rajasthan", "Haryana", "Gujarat", "Punjab"],
+          answer: 2,
+          exp_hi: "लोथल गुजरात में भोगवा नदी के किनारे स्थित था और यहाँ से प्राचीन गोदीबाड़ा (Dockyard) के साक्ष्य मिले हैं।",
+          exp_en: "Lothal is located in Gujarat along the Bhogava River and is known for the discovery of an ancient dockyard."
+        },
+        {
+          id: "q_ph_5",
+          topic: "भारतीय संविधान",
+          q_hi: "संविधान के किस अनुच्छेद के अंतर्गत भारत के राष्ट्रपति वित्तीय आपातकाल की घोषणा कर सकते हैं?",
+          q_en: "Under which Article of the Constitution can the President of India declare a Financial Emergency?",
+          options_hi: ["अनुच्छेद 352", "अनुच्छेद 356", "अनुच्छेद 360", "अनुच्छेद 368"],
+          options_en: ["Article 352", "Article 356", "Article 360", "Article 368"],
+          answer: 2,
+          exp_hi: "अनुच्छेद 360 वित्तीय आपातकाल से संबंधित है। अनुच्छेद 352 राष्ट्रीय आपातकाल और 356 राष्ट्रपति शासन के लिए है।",
+          exp_en: "Article 360 deals with Financial Emergency. Article 352 is for National Emergency and Article 356 is for President's Rule."
+        }
+      ]
+    },
+    {
+      id: "mock_computer_gs_demo",
+      title_hi: "कंप्यूटर एवं सामान्य ज्ञान — फुल मॉक डेमो",
+      title_en: "Computer & General Knowledge — Mock Demo",
+      type: "mock",
+      subject: "कंप्यूटर एवं GS",
+      year: "2026 डेमो",
+      durationMin: 6,
+      posMarks: 2,
+      negMarks: 0.5,
+      isCustom: false,
+      questions: [
+        {
+          id: "q_cg_1",
+          topic: "कंप्यूटर मूल बातें",
+          q_hi: "निम्नलिखित में से कौन-सी एक अस्थायी (Volatile) मेमोरी है?",
+          q_en: "Which of the following is a volatile memory?",
+          options_hi: ["ROM", "हार्ड डिस्क", "RAM", "SSD"],
+          options_en: ["ROM", "Hard Disk", "RAM", "SSD"],
+          answer: 2,
+          exp_hi: "RAM (Random Access Memory) एक अस्थायी मेमोरी है; बिजली बंद होने पर इसमें सेव डेटा मिट जाता है।",
+          exp_en: "RAM (Random Access Memory) is volatile; its stored data is cleared when the power is turned off."
+        },
+        {
+          id: "q_cg_2",
+          topic: "नेटवर्किंग व वेब",
+          q_hi: "HTTP का पूर्ण रूप क्या होता है?",
+          q_en: "What does HTTP stand for?",
+          options_hi: [
+            "HyperText Transfer Protocol",
+            "HighText Transfer Program",
+            "HyperLink Text Process",
+            "Host Transfer Text Protocol"
+          ],
+          options_en: [
+            "HyperText Transfer Protocol",
+            "HighText Transfer Program",
+            "HyperLink Text Process",
+            "Host Transfer Text Protocol"
+          ],
+          answer: 0,
+          exp_hi: "HTTP (HyperText Transfer Protocol) वेब ब्राउज़र और वेब सर्वर के बीच डेटा आदान-प्रदान करने वाला प्रोटोकॉल है।",
+          exp_en: "HTTP stands for HyperText Transfer Protocol, used for transferring web data between clients and servers."
+        },
+        {
+          id: "q_cg_3",
+          topic: "भारत का भूगोल",
+          q_hi: "कर्क रेखा (Tropic of Cancer) भारत के कितने राज्यों से होकर गुजरती है?",
+          q_en: "Through how many Indian states does the Tropic of Cancer pass?",
+          options_hi: ["6 राज्य", "7 राज्य", "8 राज्य", "9 राज्य"],
+          options_en: ["6 states", "7 states", "8 states", "9 states"],
+          answer: 2,
+          exp_hi: "कर्क रेखा भारत के 8 राज्यों (गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा और मिज़ोरम) से गुजरती है।",
+          exp_en: "The Tropic of Cancer passes through 8 Indian states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram."
+        },
+        {
+          id: "q_cg_4",
+          topic: "सामान्य विज्ञान",
+          q_hi: "मनुष्य के शरीर में लाल रक्त कणिकाओं (RBC) का निर्माण मुख्य रूप से कहाँ होता है?",
+          q_en: "Where are Red Blood Cells (RBCs) primarily produced in the human body?",
+          options_hi: ["यकृत में", "अस्थि मज्जा में", "हृदय में", "गुर्दे में"],
+          options_en: ["In the liver", "In the bone marrow", "In the heart", "In the kidney"],
+          answer: 1,
+          exp_hi: "वयस्क मानव में RBC का निर्माण मुख्य रूप से लाल अस्थि मज्जा (Red Bone Marrow) में होता है।",
+          exp_en: "In adult humans, red blood cells are mainly produced in the red bone marrow."
+        },
+        {
+          id: "q_cg_5",
+          topic: "कंप्यूटर मूल बातें",
+          q_hi: "कंप्यूटर की भाषा में 1 बाइट (Byte) कितने बिट्स के बराबर होता है?",
+          q_en: "In computing, 1 Byte is equal to how many bits?",
+          options_hi: ["4 बिट्स", "8 बिट्स", "16 बिट्स", "32 बिट्स"],
+          options_en: ["4 bits", "8 bits", "16 bits", "32 bits"],
+          answer: 1,
+          exp_hi: "1 बाइट बराबर 8 बिट्स होते हैं, जबकि 4 बिट्स मिलकर 1 निबल (Nibble) बनाते हैं।",
+          exp_en: "1 Byte equals 8 bits, while 4 bits make 1 nibble."
+        }
+      ]
+    }
+  ];
+
+  let state = loadState();
+  let currentView = "home";
+  let homeFilter = "all";
+  let reviewFilter = "all";
+  let timerInterval = null;
+  let lastResult = null;
+  let modalCallback = null;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.tests)) {
+          return {
+            lang: parsed.lang === "en" ? "en" : "hi",
+            tests: parsed.tests,
+            bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [],
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            activeSession: parsed.activeSession || null
+          };
+        }
+      }
+    } catch (e) { /* ignore storage errors */ }
+    return {
+      lang: "hi",
+      tests: deepClone(DEFAULT_TESTS),
+      bookmarks: [],
+      history: [],
+      activeSession: null
+    };
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) { /* ignore storage quota errors */ }
+  }
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function esc(str) {
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function getTestById(id) {
+    return state.tests.find(t => t.id === id) || null;
+  }
+
+  function getLangText(obj, fieldBase) {
+    const hiVal = obj[fieldBase + "_hi"];
+    const enVal = obj[fieldBase + "_en"];
+    if (state.lang === "en" && enVal && String(enVal).trim()) return enVal;
+    return hiVal || enVal || "";
+  }
+
+  function getLangOptions(q) {
+    if (state.lang === "en" && Array.isArray(q.options_en) && q.options_en.some(x => x && x.trim())) {
+      return q.options_en.map((opt, idx) => opt || (q.options_hi && q.options_hi[idx]) || "");
+    }
+    return q.options_hi || q.options_en || ["", "", "", ""];
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.remove("hidden");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.add("hidden"), 2600);
+  }
+
+  function openModal(title, body, confirmLabel, onConfirm, danger) {
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").textContent = body;
+    const btn = document.getElementById("modalConfirmBtn");
+    btn.textContent = confirmLabel || "हाँ, आगे बढ़ें";
+    btn.className = "btn btn-sm " + (danger ? "btn-danger" : "btn-primary");
+    modalCallback = onConfirm;
+    document.getElementById("modalBackdrop").classList.remove("hidden");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.add("hidden");
+    modalCallback = null;
+  }
+
+  function stopTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+  }
+
+  function updateNavBadges() {
+    document.getElementById("bookmarkCountBadge").textContent = state.bookmarks.length;
+    document.getElementById("historyCountBadge").textContent = state.history.length;
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === state.lang);
+    });
+  }
+
+  function switchView(view) {
+    currentView = view;
+    if (view !== "test") stopTimer();
+    ["home", "test", "result", "bookmarks", "history"].forEach(v => {
+      document.getElementById("view-" + v).classList.toggle("hidden", v !== view);
+    });
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.nav === view);
+    });
+    updateNavBadges();
+
+    if (view === "home") renderHome();
+    if (view === "bookmarks") renderBookmarks();
+    if (view === "history") renderHistory();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  /* HOME RENDER */
+  function renderHome() {
+    const totalQ = state.tests.reduce((acc, t) => acc + t.questions.length, 0);
+    document.getElementById("statTests").textContent = state.tests.length;
+    document.getElementById("statQuestions").textContent = totalQ;
+    document.getElementById("statAttempts").textContent = state.history.length;
+    document.getElementById("statBookmarks").textContent = state.bookmarks.length;
+
+    const resumeBanner = document.getElementById("resumeBanner");
+    if (state.activeSession && getTestById(state.activeSession.testId)) {
+      const t = getTestById(state.activeSession.testId);
+      const modeLbl = state.activeSession.mode === "practice" ? "Practice Mode" : "Mock Test Mode";
+      document.getElementById("resumeBannerText").textContent =
+        "अधूरा प्रयास मिला: " + getLangText(t, "title") + " (" + modeLbl + ")";
+      resumeBanner.classList.remove("hidden");
+    } else {
+      resumeBanner.classList.add("hidden");
+    }
+
+    const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const filtered = state.tests.filter(t => {
+      if (homeFilter === "pyq" && t.type !== "pyq") return false;
+      if (homeFilter === "mock" && t.type !== "mock") return false;
+      if (homeFilter === "custom" && !t.isCustom) return false;
+      if (!q) return true;
+      return (t.title_hi + " " + (t.title_en || "") + " " + t.subject + " " + t.year).toLowerCase().includes(q);
+    });
+
+    const grid = document.getElementById("testsGrid");
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="card empty-state" style="grid-column:1/-1;">इस फ़िल्टर में कोई टेस्ट सेट नहीं मिला।</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(t => {
+      const badgeCls = t.type === "pyq" ? "badge-pyq" : "badge-mock";
+      const badgeLbl = t.type === "pyq" ? "PYQ पेपर" : "Mock Test";
+      const customBadge = t.isCustom ? `<span class="badge badge-custom">मेरा जोड़ा हुआ</span>` : "";
+      const attemptsCount = state.history.filter(h => h.testId === t.id).length;
+      const attemptText = attemptsCount > 0 ? `<span>🔁 ${attemptsCount} प्रयास</span>` : "";
+      const disabled = t.questions.length === 0 ? "disabled" : "";
+      return `
+        <article class="test-card">
+          <div>
+            <div class="badge-row">
+              <span class="badge ${badgeCls}">${badgeLbl}</span>
+              <span class="badge badge-neutral">${esc(t.year || "डेमो")}</span>
+              ${customBadge}
+            </div>
+            <h3>${esc(getLangText(t, "title"))}</h3>
+            <div class="test-meta">
+              <span>📚 ${esc(t.subject)}</span>
+              <span>❓ ${t.questions.length} प्रश्न</span>
+              <span>⏱ ${t.durationMin} मिनट</span>
+              <span>⚖ +${t.posMarks} / -${t.negMarks}</span>
+              ${attemptText}
+            </div>
+          </div>
+          <div class="test-actions">
+            <button type="button" class="btn btn-soft btn-sm start-test-btn" data-id="${esc(t.id)}" data-mode="practice" ${disabled}>Practice Mode</button>
+            <button type="button" class="btn btn-primary btn-sm start-test-btn" data-id="${esc(t.id)}" data-mode="mock" ${disabled}>Mock Test Mode</button>
+          </div>
+        </article>
+      `;
+    }).join("");
+
+    grid.querySelectorAll(".start-test-btn").forEach(btn => {
+      btn.addEventListener("click", () => startTest(btn.dataset.id, btn.dataset.mode, false));
+    });
+  }
+
+  /* START / RESUME TEST */
+  function startTest(testId, mode, resume) {
+    const test = getTestById(testId);
+    if (!test || !test.questions.length) {
+      showToast("इस टेस्ट में अभी कोई प्रश्न नहीं है।");
+      return;
+    }
+
+    if (!resume) {
+      state.activeSession = {
+        testId: test.id,
+        mode: mode,
+        currentIndex: 0,
+        answers: {},
+        marked: {},
+        visited: { 0: true },
+        remainingSec: mode === "mock" ? Math.max(60, Math.round(test.durationMin * 60)) : 0,
+        elapsedSec: 0,
+        startedAt: Date.now()
+      };
+      saveState();
+    }
+
+    switchView("test");
+    renderTestScreen();
+    startTimer();
+  }
+
+  function startTimer() {
+    stopTimer();
+    timerInterval = setInterval(() => {
+      const s = state.activeSession;
+      if (!s || currentView !== "test") return;
+      s.elapsedSec = (s.elapsedSec || 0) + 1;
+      if (s.mode === "mock") {
+        s.remainingSec = Math.max(0, s.remainingSec - 1);
+        updateTimerUI();
+        if (s.remainingSec <= 0) {
+          stopTimer();
+          showToast("समय समाप्त! टेस्ट अपने-आप सबमिट हो रहा है।");
+          finalizeTest();
+          return;
+        }
+      } else {
+        updateTimerUI();
+      }
+      if (s.elapsedSec % 5 === 0) saveState();
+    }, 1000);
+    updateTimerUI();
+  }
+
+  function updateTimerUI() {
+    const s = state.activeSession;
+    if (!s) return;
+    const box = document.getElementById("timerBox");
+    const txt = document.getElementById("timerText");
+    if (s.mode === "mock") {
+      txt.textContent = formatTime(s.remainingSec);
+      box.classList.toggle("urgent", s.remainingSec <= 60);
+    } else {
+      txt.textContent = formatTime(s.elapsedSec) + " (Practice)";
+      box.classList.remove("urgent");
+    }
+  }
+
+  function getBookmarkKey(testId, qId) {
+    return testId + "::" + qId;
+  }
+
+  function isBookmarked(testId, qId) {
+    return state.bookmarks.includes(getBookmarkKey(testId, qId));
+  }
+
+  function toggleBookmark(testId, qId) {
+    const key = getBookmarkKey(testId, qId);
+    const idx = state.bookmarks.indexOf(key);
+    if (idx >= 0) {
+      state.bookmarks.splice(idx, 1);
+      showToast("बुकमार्क से हटाया गया");
+    } else {
+      state.bookmarks.push(key);
+      showToast("प्रश्न बुकमार्क में सेव हो गया");
+    }
+    saveState();
+    updateNavBadges();
+  }
+
+  function renderTestScreen() {
+    const s = state.activeSession;
+    const test = s ? getTestById(s.testId) : null;
+    if (!s || !test) {
+      switchView("home");
+      return;
+    }
+
+    const q = test.questions[s.currentIndex];
+    s.visited[s.currentIndex] = true;
+
+    document.getElementById("cbtTitle").textContent = getLangText(test, "title");
+    document.getElementById("cbtSubtitle").textContent =
+      test.subject + " • " + test.year + " • +" + test.posMarks + " / -" + test.negMarks;
+
+    const modeBadge = document.getElementById("cbtModeBadge");
+    if (s.mode === "practice") {
+      modeBadge.textContent = "Practice Mode (तुरंत उत्तर)";
+      modeBadge.className = "badge badge-pyq";
+    } else {
+      modeBadge.textContent = "Mock Test Mode";
+      modeBadge.className = "badge badge-mock";
+    }
+
+    document.getElementById("qNumLabel").textContent = `प्रश्न ${s.currentIndex + 1} / ${test.questions.length}`;
+    document.getElementById("qTopicBadge").textContent = q.topic || test.subject;
+    document.getElementById("qMarksBadge").textContent = `+${test.posMarks} / -${test.negMarks}`;
+
+    const bmBtn = document.getElementById("qBookmarkBtn");
+    const saved = isBookmarked(test.id, q.id);
+    bmBtn.textContent = saved ? "★ बुकमार्क किया गया" : "☆ बुकमार्क";
+    bmBtn.classList.toggle("saved", saved);
+
+    document.getElementById("qText").textContent = getLangText(q, "q");
+
+    const opts = getLangOptions(q);
+    const chosen = s.answers[s.currentIndex];
+    const isPracticeLocked = s.mode === "practice" && chosen !== undefined;
+    const keys = ["A", "B", "C", "D"];
+
+    const listEl = document.getElementById("optionsList");
+    listEl.innerHTML = opts.map((text, idx) => {
+      let cls = "option-item";
+      if (isPracticeLocked) {
+        if (idx === q.answer) cls += " correct";
+        else if (idx === chosen) cls += " wrong";
+      } else if (chosen === idx) {
+        cls += " selected";
+      }
+      return `
+        <button type="button" class="${cls}" data-opt="${idx}" ${isPracticeLocked ? "disabled" : ""}>
+          <span class="option-key">${keys[idx]}</span>
+          <span>${esc(text)}</span>
+        </button>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll(".option-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.opt);
+        s.answers[s.currentIndex] = idx;
+        saveState();
+        renderTestScreen();
+      });
+    });
+
+    const expEl = document.getElementById("practiceExplanation");
+    if (isPracticeLocked) {
+      const ok = chosen === q.answer;
+      expEl.className = "exp-box" + (ok ? "" : " wrong-exp");
+      expEl.innerHTML = `
+        <strong class="exp-title">${ok ? "✅ सही उत्तर!" : "❌ गलत उत्तर — सही विकल्प: " + keys[q.answer]}</strong>
+        <div>${esc(getLangText(q, "exp"))}</div>
+      `;
+      expEl.classList.remove("hidden");
+    } else {
+      expEl.classList.add("hidden");
+    }
+
+    document.getElementById("prevBtn").disabled = s.currentIndex === 0;
+    document.getElementById("nextBtn").textContent =
+      s.currentIndex === test.questions.length - 1 ? "सेव करें" : "सेव और अगला →";
+    document.getElementById("clearBtn").textContent =
+      s.mode === "practice" ? "पुनः प्रयास करें" : "विकल्प हटाएं";
+    document.getElementById("markReviewBtn").textContent =
+      s.marked[s.currentIndex] ? "रिव्यू हटाएं" : "रिव्यू के लिए मार्क करें";
+
+    renderPalette(test, s);
+  }
+
+  function renderPalette(test, s) {
+    let ansCount = 0, notAnsCount = 0, revCount = 0, notVisCount = 0;
+    const grid = document.getElementById("paletteGrid");
+    const html = test.questions.map((_, i) => {
+      const hasAns = s.answers[i] !== undefined;
+      const isRev = !!s.marked[i];
+      const isVis = !!s.visited[i];
+      let cls = "pal-btn";
+      if (isRev && hasAns) { cls += " ansrev"; revCount++; ansCount++; }
+      else if (isRev) { cls += " rev"; revCount++; }
+      else if (hasAns) { cls += " ans"; ansCount++; }
+      else if (isVis) { cls += " notans"; notAnsCount++; }
+      else { notVisCount++; }
+      if (i === s.currentIndex) cls += " current";
+      return `<button type="button" class="${cls}" data-qidx="${i}">${i + 1}</button>`;
+    }).join("");
+
+    grid.innerHTML = html;
+    document.getElementById("legAns").textContent = ansCount;
+    document.getElementById("legNotAns").textContent = notAnsCount;
+    document.getElementById("legRev").textContent = revCount;
+    document.getElementById("legNotVis").textContent = notVisCount;
+
+    grid.querySelectorAll(".pal-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        s.currentIndex = Number(btn.dataset.qidx);
+        saveState();
+        renderTestScreen();
+      });
+    });
+  }
+
+  function promptSubmitTest() {
+    const s = state.activeSession;
+    const test = s ? getTestById(s.testId) : null;
+    if (!s || !test) return;
+    const total = test.questions.length;
+    const answered = Object.keys(s.answers).length;
+    const marked = Object.keys(s.marked).filter(k => s.marked[k]).length;
+    openModal(
+      "टेस्ट सबमिट करें?",
+      `कुल प्रश्न: ${total} | उत्तर दिए: ${answered} | छोड़े गए: ${total - answered} | रिव्यू मार्क: ${marked}। क्या आप अंतिम परिणाम देखना चाहते हैं?`,
+      "हाँ, सबमिट करें",
+      () => finalizeTest(),
+      false
+    );
+  }
+
+  function finalizeTest() {
+    stopTimer();
+    const s = state.activeSession;
+    const test = s ? getTestById(s.testId) : null;
+    if (!s || !test) return;
+
+    let correct = 0, wrong = 0, skipped = 0;
+    const topicStats = {};
+    const details = test.questions.map((q, i) => {
+      const topic = q.topic || test.subject;
+      if (!topicStats[topic]) topicStats[topic] = { correct: 0, wrong: 0, skipped: 0 };
+      const chosen = s.answers[i];
+      let status = "skipped";
+      if (chosen === undefined) { skipped++; topicStats[topic].skipped++; }
+      else if (chosen === q.answer) { correct++; status = "correct"; topicStats[topic].correct++; }
+      else { wrong++; status = "wrong"; topicStats[topic].wrong++; }
+      return { qId: q.id, index: i, chosen, answer: q.answer, status };
+    });
+
+    const maxMarks = test.questions.length * test.posMarks;
+    const rawScore = (correct * test.posMarks) - (wrong * test.negMarks);
+    const score = Number(rawScore.toFixed(2));
+    const attempted = correct + wrong;
+    const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+    const priorSameTest = state.history.filter(h => h.testId === test.id).length;
+    const attemptRecord = {
+      id: "att_" + Date.now(),
+      attemptNo: priorSameTest + 1,
+      testId: test.id,
+      testTitle: test.title_hi,
+      mode: s.mode,
+      score,
+      maxMarks: Number(maxMarks.toFixed(2)),
+      correct,
+      wrong,
+      skipped,
+      accuracy,
+      elapsedSec: s.elapsedSec || 0,
+      date: new Date().toLocaleString("hi-IN")
+    };
+
+    state.history.unshift(attemptRecord);
+    state.activeSession = null;
+    lastResult = { test, attemptRecord, topicStats, details };
+    reviewFilter = "all";
+    saveState();
+    switchView("result");
+    renderResultView();
+  }
+
+  /* RESULT RENDER */
+  function renderResultView() {
+    if (!lastResult) {
+      switchView("home");
+      return;
+    }
+    const { test, attemptRecord: r, topicStats } = lastResult;
+    const total = test.questions.length || 1;
+    document.getElementById("resModeBadge").textContent =
+      `प्रयास #${r.attemptNo} • ${r.mode === "practice" ? "Practice Mode" : "Mock Test Mode"}`;
+    document.getElementById("resTitle").textContent = getLangText(test, "title");
+    document.getElementById("resMeta").textContent =
+      `${test.subject} • ${r.date} • मार्किंग: +${test.posMarks} / -${test.negMarks}`;
+
+    document.getElementById("resScore").textContent = `${r.score} / ${r.maxMarks}`;
+    document.getElementById("resAccuracy").textContent = `${r.accuracy}%`;
+    document.getElementById("resCounts").textContent = `${r.correct} / ${r.wrong} / ${r.skipped}`;
+    document.getElementById("resTime").textContent = formatTime(r.elapsedSec);
+
+    const corPct = Math.round((r.correct / total) * 100);
+    const wrgPct = Math.round((r.wrong / total) * 100);
+    document.getElementById("barCorrect").style.width = corPct + "%";
+    document.getElementById("barCorrectLbl").textContent = `${corPct}% (${r.correct})`;
+    document.getElementById("barWrong").style.width = wrgPct + "%";
+    document.getElementById("barWrongLbl").textContent = `${wrgPct}% (${r.wrong})`;
+
+    document.getElementById("topicBreakdownBody").innerHTML = Object.keys(topicStats).map(topic => {
+      const st = topicStats[topic];
+      const att = st.correct + st.wrong;
+      const acc = att > 0 ? Math.round((st.correct / att) * 100) + "%" : "0%";
+      return `<tr><td><strong>${esc(topic)}</strong></td><td style="color:var(--success);font-weight:700;">${st.correct}</td><td style="color:var(--danger);font-weight:700;">${st.wrong}</td><td>${st.skipped}</td><td>${acc}</td></tr>`;
+    }).join("");
+
+    renderReviewList();
+  }
+
+  function renderReviewList() {
+    if (!lastResult) return;
+    const { test, details } = lastResult;
+    const keys = ["A", "B", "C", "D"];
+    const filtered = details.filter(d => reviewFilter === "all" || d.status === reviewFilter);
+    const list = document.getElementById("reviewList");
+
+    if (!filtered.length) {
+      list.innerHTML = `<div class="empty-state">इस श्रेणी में कोई प्रश्न नहीं है।</div>`;
+      return;
+    }
+
+    list.innerHTML = filtered.map(d => {
+      const q = test.questions[d.index];
+      const opts = getLangOptions(q);
+      const saved = isBookmarked(test.id, q.id);
+      const badge = d.status === "correct"
+        ? `<span class="badge badge-custom">सही</span>`
+        : d.status === "wrong"
+          ? `<span class="badge" style="background:var(--danger-bg);color:var(--danger);">गलत</span>`
+          : `<span class="badge badge-neutral">छोड़ा गया</span>`;
+      const chosenText = d.chosen !== undefined ? `${keys[d.chosen]}. ${esc(opts[d.chosen])}` : "उत्तर नहीं दिया";
+      return `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:0.95rem;background:var(--surface-2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <div style="display:flex;align-items:center;gap:0.4rem;"><strong>प्रश्न ${d.index + 1}</strong> ${badge} <span class="badge badge-neutral">${esc(q.topic || "")}</span></div>
+            <button type="button" class="bookmark-btn rev-bm-btn ${saved ? "saved" : ""}" data-tid="${esc(test.id)}" data-qid="${esc(q.id)}">${saved ? "★ बुकमार्क किया गया" : "☆ बुकमार्क"}</button>
+          </div>
+          <div style="font-weight:600;margin-bottom:0.5rem;">${esc(getLangText(q, "q"))}</div>
+          <div style="font-size:0.86rem;margin-bottom:0.25rem;">आपका उत्तर: <strong>${chosenText}</strong></div>
+          <div style="font-size:0.86rem;color:var(--success);margin-bottom:0.45rem;">सही उत्तर: <strong>${keys[q.answer]}. ${esc(opts[q.answer])}</strong></div>
+          <div style="font-size:0.86rem;color:var(--muted);background:#fff;padding:0.65rem;border-radius:8px;border:1px solid var(--border);"><strong>व्याख्या:</strong> ${esc(getLangText(q, "exp"))}</div>
+        </div>
+      `;
+    }).join("");
+
+    list.querySelectorAll(".rev-bm-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        toggleBookmark(btn.dataset.tid, btn.dataset.qid);
+        renderReviewList();
+      });
+    });
+  }
+
+  /* BOOKMARKS RENDER */
+  function renderBookmarks() {
+    const list = document.getElementById("bookmarksList");
+    const items = [];
+    state.bookmarks.forEach(key => {
+      const parts = key.split("::");
+      const test = getTestById(parts[0]);
+      if (!test) return;
+      const q = test.questions.find(item => item.id === parts[1]);
+      if (!q) return;
+      items.push({ test, q, key });
+    });
+
+    if (!items.length) {
+      list.innerHTML = `<div class="empty-state">अभी कोई प्रश्न बुकमार्क नहीं किया गया है। किसी भी टेस्ट के दौरान ☆ बुकमार्क बटन दबाएं।</div>`;
+      return;
+    }
+
+    const keys = ["A", "B", "C", "D"];
+    list.innerHTML = items.map(({ test, q, key }) => {
+      const opts = getLangOptions(q);
+      return `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:0.95rem;background:var(--surface-2);">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+            <div style="display:flex;gap:0.35rem;flex-wrap:wrap;">
+              <span class="badge badge-mock">${esc(getLangText(test, "title"))}</span>
+              <span class="badge badge-neutral">${esc(q.topic || "")}</span>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm remove-bm-btn" data-key="${esc(key)}">हटाएं</button>
+          </div>
+          <div style="font-weight:600;margin-bottom:0.45rem;">${esc(getLangText(q, "q"))}</div>
+          <div style="font-size:0.86rem;color:var(--success);margin-bottom:0.4rem;">सही उत्तर: <strong>${keys[q.answer]}. ${esc(opts[q.answer])}</strong></div>
+          <div style="font-size:0.86rem;color:var(--muted);"><strong>व्याख्या:</strong> ${esc(getLangText(q, "exp"))}</div>
+        </div>
+      `;
+    }).join("");
+
+    list.querySelectorAll(".remove-bm-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.bookmarks = state.bookmarks.filter(k => k !== btn.dataset.key);
+        saveState();
+        updateNavBadges();
+        renderBookmarks();
+      });
+    });
+  }
+
+  /* HISTORY RENDER */
+  function renderHistory() {
+    const wrap = document.getElementById("historyWrap");
+    if (!state.history.length) {
+      wrap.innerHTML = `<div class="empty-state">अभी कोई प्रयास सेव नहीं है। होम टैब से कोई मॉक टेस्ट या PYQ सेट हल करें।</div>`;
+      return;
+    }
+    wrap.innerHTML = `
+      <table>
+        <thead><tr><th>टेस्ट</th><th>प्रयास</th><th>मोड</th><th>अंक</th><th>एक्यूरेसी</th><th>सही/गलत/छोड़े</th><th>समय</th><th>तारीख</th></tr></thead>
+        <tbody>
+          ${state.history.map(h => `
+            <tr>
+              <td><strong>${esc(h.testTitle)}</strong></td>
+              <td>#${h.attemptNo}</td>
+              <td><span class="badge ${h.mode === "pyq" || h.mode === "practice" ? "badge-pyq" : "badge-mock"}">${h.mode === "practice" ? "Practice" : "Mock"}</span></td>
+              <td><strong>${h.score} / ${h.maxMarks}</strong></td>
+              <td>${h.accuracy}%</td>
+              <td>${h.correct} / ${h.wrong} / ${h.skipped}</td>
+              <td>${formatTime(h.elapsedSec)}</td>
+              <td style="font-size:0.78rem;color:var(--muted);">${esc(h.date)}</td>
+            </tr>
+          `).join("")}
+        </tbody>
+      </table>
+    `;
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      showToast(successMsg);
+    } catch (e) {
+      showToast("कॉपी नहीं हो सका, कृपया मैनुअली कॉपी करें।");
+    }
+    document.body.removeChild(ta);
+  }
+
+  /* EVENT BINDINGS */
+  document.getElementById("brandHomeBtn").addEventListener("click", () => switchView("home"));
+
+  document.querySelectorAll(".nav-btn").forEach(btn => {
+    btn.addEventListener("click", () => switchView(btn.dataset.nav));
+  });
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.lang = btn.dataset.lang;
+      saveState();
+      updateNavBadges();
+      if (currentView === "home") renderHome();
+      if (currentView === "test") renderTestScreen();
+      if (currentView === "result") renderResultView();
+      if (currentView === "bookmarks") renderBookmarks();
+    });
+  });
+
+  document.querySelectorAll(".filter-pill[data-filter]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      homeFilter = btn.dataset.filter;
+      document.querySelectorAll(".filter-pill[data-filter]").forEach(b => b.classList.toggle("active", b === btn));
+      renderHome();
+    });
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderHome);
+
+  document.getElementById("resumeBtn").addEventListener("click", () => {
+    if (state.activeSession) startTest(state.activeSession.testId, state.activeSession.mode, true);
+  });
+  document.getElementById("discardResumeBtn").addEventListener("click", () => {
+    state.activeSession = null;
+    saveState();
+    renderHome();
+  });
+
+  /* CBT controls */
+  document.getElementById("qBookmarkBtn").addEventListener("click", () => {
+    const s = state.activeSession;
+    const t = s ? getTestById(s.testId) : null;
+    if (!s || !t) return;
+    toggleBookmark(t.id, t.questions[s.currentIndex].id);
+    renderTestScreen();
+  });
+
+  document.getElementById("prevBtn").addEventListener("click", () => {
+    const s = state.activeSession;
+    if (!s || s.currentIndex <= 0) return;
+    s.currentIndex--;
+    saveState();
+    renderTestScreen();
+  });
+
+  document.getElementById("nextBtn").addEventListener("click", () => {
+    const s = state.activeSession;
+    const t = s ? getTestById(s.testId) : null;
+    if (!s || !t) return;
+    if (s.currentIndex < t.questions.length - 1) {
+      s.currentIndex++;
+    } else {
+      showToast("यह आखिरी प्रश्न है। समाप्त करने के लिए सबमिट करें।");
+    }
+    saveState();
+    renderTestScreen();
+  });
+
+  document.getElementById("clearBtn").addEventListener("click", () => {
+    const s = state.activeSession;
+    if (!s) return;
+    delete s.answers[s.currentIndex];
+    saveState();
+    renderTestScreen();
+  });
+
+  document.getElementById("markReviewBtn").addEventListener("click", () => {
+    const s = state.activeSession;
+    const t = s ? getTestById(s.testId) : null;
+    if (!s || !t) return;
+    s.marked[s.currentIndex] = !s.marked[s.currentIndex];
+    if (s.marked[s.currentIndex] && s.currentIndex < t.questions.length - 1) {
+      s.currentIndex++;
+    }
+    saveState();
+    renderTestScreen();
+  });
+
+  document.getElementById("headerSubmitBtn").addEventListener("click", promptSubmitTest);
+  document.getElementById("sideSubmitBtn").addEventListener("click", promptSubmitTest);
+  document.getElementById("exitTestBtn").addEventListener("click", () => {
+    stopTimer();
+    saveState();
+    switchView("home");
+    showToast("आपका प्रगति सेव है। होम से कभी भी जारी रखें।");
+  });
+
+  /* Result controls */
+  document.getElementById("resHomeBtn").addEventListener("click", () => switchView("home"));
+  document.getElementById("retryMockBtn").addEventListener("click", () => {
+    if (lastResult) startTest(lastResult.test.id, lastResult.attemptRecord.mode, false);
+  });
+  document.getElementById("copyResultBtn").addEventListener("click", () => {
+    if (!lastResult) return;
+    const r = lastResult.attemptRecord;
+    const txt = `UPSSSC-TEST परिणाम\nटेस्ट: ${r.testTitle}\nप्रयास: #${r.attemptNo} (${r.mode})\nअंक: ${r.score}/${r.maxMarks}\nसही: ${r.correct} | गलत: ${r.wrong} | छोड़े: ${r.skipped}\nएक्यूरेसी: ${r.accuracy}% | समय: ${formatTime(r.elapsedSec)}`;
+    copyText(txt, "परिणाम कॉपी हो गया! WhatsApp/Telegram पर शेयर करें।");
+  });
+
+  document.querySelectorAll("#reviewFilterPills .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      reviewFilter = btn.dataset.rfilter;
+      document.querySelectorAll("#reviewFilterPills .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderReviewList();
+    });
+  });
+
+  /* Bookmarks / History clear */
+  document.getElementById("clearBookmarksBtn").addEventListener("click", () => {
+    if (!state.bookmarks.length) return;
+    openModal("सभी बुकमार्क हटाएं?", "क्या आप सेव किए गए सभी बुकमार्क हटाना चाहते हैं?", "हटाएं", () => {
+      state.bookmarks = [];
+      saveState();
+      updateNavBadges();
+      renderBookmarks();
+      showToast("सभी बुकमार्क हट गए");
+    }, true);
+  });
+
+  document.getElementById("clearHistoryBtn").addEventListener("click", () => {
+    if (!state.history.length) return;
+    openModal("इतिहास साफ करें?", "क्या आप सभी पुराने प्रयासों का रिकॉर्ड मिटाना चाहते हैं?", "साफ करें", () => {
+      state.history = [];
+      saveState();
+      updateNavBadges();
+      renderHistory();
+      showToast("इतिहास साफ हो गया");
+    }, true);
+  });
+
+  /* Modal events */
+  document.getElementById("modalCancelBtn").addEventListener("click", closeModal);
+  document.getElementById("modalBackdrop").addEventListener("click", e => {
+    if (e.target.id === "modalBackdrop") closeModal();
+  });
+  document.getElementById("modalConfirmBtn").addEventListener("click", () => {
+    const fn = modalCallback;
+    closeModal();
+    if (typeof fn === "function") fn();
+  });
+
+
+  /* PWA Service Worker Registration */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+    });
+  }
+
+  /* Init */
+  updateNavBadges();
+  renderHome();
+})();
+</script>
+</body>
+</html>
